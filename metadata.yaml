@@ -1,0 +1,19 @@
+name: astrbot_plugin_email_adapter
+display_name: Email 邮件适配器
+short_desc: 通过邮箱与 AstrBot 对话的消息平台适配器。
+desc: |
+  AstrBot 的 Email 消息平台适配器。
+  支持通过 IMAP 接收邮件、SMTP 发送回复，实现用任意邮箱与 AstrBot 进行对话交互。
+  特性：
+  - 支持主流的邮箱服务（Gmail、QQ邮箱、163邮箱、Outlook 等）
+  - IMAP IDLE 实时监听新邮件，无需轮询
+  - 智能会话管理：同一发件人邮件归入同一对话
+  - 支持访问控制白名单（仅允许指定邮箱地址发送消息）
+  - 支持 HTML 邮件自动转换为纯文本
+  - 支持附件图片识别
+version: 0.1.0
+author: AstrBot Community
+repo: https://github.com/AstrBotCommunity/astrbot_plugin_email_adapter
+astrbot_version: ">=4.0.0"
+support_platforms:
+  - email
