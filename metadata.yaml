@@ -13,7 +13,7 @@ desc: |
   - 支持附件图片识别
 version: 0.1.0
 author: AstrBot Community
-repo: https://github.com/AstrBotCommunity/astrbot_plugin_email_adapter
+repo: https://github.com/EunoiaCody/astrbot_plugin_email_adapter
 astrbot_version: ">=4.0.0"
 support_platforms:
   - email
