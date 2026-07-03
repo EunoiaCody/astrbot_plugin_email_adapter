@@ -56,12 +56,20 @@
     "hint": "启用加密连接（强烈建议开启）。",
     "default": true
   },
+  "reply_mode": {
+    "description": "回复模式",
+    "type": "string",
+    "group": "权限",
+    "hint": "whitelist：仅回复白名单邮箱；all：回复所有人。强烈建议保持默认 whitelist。",
+    "default": "whitelist",
+    "enum": ["whitelist", "all"]
+  },
   "allow_from": {
-    "description": "允许的发件人白名单",
+    "description": "白名单邮箱列表（reply_mode=whitelist 时生效）",
     "type": "list",
     "group": "权限",
-    "hint": "仅允许列表中邮箱发送消息给 AstrBot。填 [\"*\"] 允许所有人。",
-    "default": ["*"]
+    "hint": "填写允许与 AstrBot 对话的邮箱地址，如 [\"friend@example.com\", \"colleague@qq.com\"]。reply_mode=all 时此列表被忽略。",
+    "default": []
   },
   "reply_prefix": {
     "description": "回复前缀",

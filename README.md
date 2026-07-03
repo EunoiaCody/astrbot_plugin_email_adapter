@@ -7,7 +7,7 @@
 
 - 📬 **IMAP IDLE 实时监听**：新邮件到达即时处理，无需手动轮询
 - ✉️ **SMTP 自动回复**：AstrBot 的回复自动通过邮件发送
-- 🔐 **访问控制白名单**：可限制仅允许指定邮箱地址发送消息
+- 🔐 **回复模式 + 白名单**：支持 `whitelist`（默认，仅回复白名单）和 `all`（回复所有人）两种模式
 - 📝 **智能正文解析**：自动识别纯文本 / HTML 邮件，HTML 自动转 Markdown
 - 🖼️ **附件图片支持**：邮件中的图片附件可被 AstrBot 识别
 - 🔗 **邮件线程保持**：回复时自动添加 In-Reply-To / References 头，保持邮件对话连贯性
@@ -55,7 +55,8 @@ pip install -r requirements.txt
 | `email_preset` | 邮箱预设 | `gmail` / `qq` / `163` / `outlook` / `custom` |
 | `email_address` | 邮箱地址 | `your_bot@gmail.com` |
 | `email_password` | 密码/授权码 | `xxxx xxxx xxxx xxxx` |
-| `allow_from` | 发件人白名单 | `["*"]` 或 `["friend@email.com"]` |
+| `reply_mode` | 回复模式 | `whitelist`（默认）或 `all` |
+| `allow_from` | 白名单邮箱列表 | `["friend@email.com"]`（whitelist 模式下生效） |
 | `reply_prefix` | 回复前缀（可选） | `🤖 AstrBot 自动回复：` |
 | `signature` | 邮件签名（可选） | `-- \nAstrBot` |
 

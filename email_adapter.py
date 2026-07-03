@@ -88,7 +88,8 @@ DEFAULT_CONFIG_TMPL = {
     "smtp_host": "",
     "smtp_port": 587,
     "use_tls": True,
-    "allow_from": ["*"],
+    "reply_mode": "whitelist",
+    "allow_from": [],
     "check_interval_minutes": 0,
     "reply_prefix": "",
     "signature": "",
@@ -219,12 +220,24 @@ class EmailPlatformAdapter(Platform):
     # ── 白名单 ──
 
     def _parse_allow_from(self) -> tuple[bool, set]:
-        allow = self.config.get("allow_from", ["*"])
+        """解析回复模式和白名单。
+
+        reply_mode:
+          - "all": 允许所有人
+          - "whitelist": 仅允许 allow_from 列表中的邮箱（默认）
+        """
+        mode = self.config.get("reply_mode", "whitelist")
+        if mode == "all":
+            logger.info("[Email] 回复模式: 允许所有人")
+            return True, set()
+
+        # whitelist 模式
+        allow = self.config.get("allow_from", [])
         if isinstance(allow, str):
             allow = [allow]
-        if "*" in allow:
-            return True, set()
-        return False, {a.strip().lower() for a in allow if a and a.strip()}
+        allowed = {a.strip().lower() for a in allow if a and a.strip()}
+        logger.info(f"[Email] 回复模式: 白名单 (共 {len(allowed)} 个邮箱)")
+        return False, allowed
 
     def _is_allowed(self, from_addr: str) -> bool:
         if self._allow_all:
